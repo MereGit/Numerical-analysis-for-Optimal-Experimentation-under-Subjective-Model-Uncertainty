@@ -1,0 +1,9 @@
+experiment_budget,experiment_type,number_of_grid_points,share_of_grid_points
+0.1,No experimentation,959,0.7232277526395173
+0.1,Observational only,0,0.0
+0.1,Interventional only,367,0.27677224736048267
+0.1,Mixed experimentation,0,0.0
+0.2,No experimentation,959,0.7232277526395173
+0.2,Observational only,0,0.0
+0.2,Interventional only,367,0.27677224736048267
+0.2,Mixed experimentation,0,0.0

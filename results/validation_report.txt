@@ -1,0 +1,290 @@
+EXPERIMENTATION UNDER SUBJECTIVE CAUSAL MODEL UNCERTAINTY - VALIDATION REPORT
+Ordered-signal observational technology (fixed L_O, no multinomial aggregation)
+
+Python 3.15.2, NumPy 2.5.5, pandas 3.1.1, Windows-11-10.0.26300-SP0
+Total runtime:                             135.1 s
+  precompute:                               0.0 s
+  solve:                                   73.8 s
+  cross_check:                              6.9 s
+  learning:                                28.8 s
+  export:                                   8.7 s
+  reconsideration:                          2.2 s
+  figures:                                 13.8 s
+Peak memory (process peak working set):      479 MiB
+Prior vectors (main grid):              1326  (+ uniform benchmark)
+Optimisation problems:                  2652  (+ 2 uniform)
+Allocation-value evaluations:           168402  (+ 127 uniform)
+Ordered joint signal rows:              45449
+Signal-model likelihood entries:        1727062
+Priors with tied (co-optimal) solutions: budget 0.10: 0, budget 0.20: 0
+
+========================================================================
+VALIDATION TESTS
+========================================================================
+
+[MODEL SPACE]
+  PASS  8 causal theories  (found 8)
+  PASS  6 observational distributions  (found 6)
+  PASS  38 models  (found 38)
+  PASS  Model (T,h) pairs are unique
+  PASS  All analytical observational distributions strictly positive (exact)
+  PASS  Every analytical observational distribution sums to 1 (exact)
+  PASS  Every model satisfies its DAG factorisation (exact, error = 0)
+  PASS  Initial consideration set has three models  ((T1,h5), (T3,h3), (T6,h67))
+  PASS  Initially considered theories / initially excluded theories  (considered ['T1', 'T3', 'T6']; excluded ['T0', 'T2', 'T4', 'T5', 'T7'])
+  PASS  T0: acyclic, parents/ancestors/topological order computed  (order=['XD']; parents={'XD': []}; ancestors={'XD': []})
+  PASS  T1: acyclic, parents/ancestors/topological order computed  (order=['X1', 'XD']; parents={'X1': [], 'XD': ['X1']}; ancestors={'X1': [], 'XD': ['X1']})
+  PASS  T2: acyclic, parents/ancestors/topological order computed  (order=['X2', 'XD']; parents={'X2': [], 'XD': ['X2']}; ancestors={'X2': [], 'XD': ['X2']})
+  PASS  T3: acyclic, parents/ancestors/topological order computed  (order=['X1', 'X2', 'XD']; parents={'X1': [], 'X2': ['X1'], 'XD': ['X2']}; ancestors={'X1': [], 'X2': ['X1'], 'XD': ['X1', 'X2']})
+  PASS  T4: acyclic, parents/ancestors/topological order computed  (order=['X2', 'X1', 'XD']; parents={'X1': ['X2'], 'X2': [], 'XD': ['X1']}; ancestors={'X1': ['X2'], 'X2': [], 'XD': ['X1', 'X2']})
+  PASS  T5: acyclic, parents/ancestors/topological order computed  (order=['X1', 'X2', 'XD']; parents={'X1': [], 'X2': [], 'XD': ['X1', 'X2']}; ancestors={'X1': [], 'X2': [], 'XD': ['X1', 'X2']})
+  PASS  T6: acyclic, parents/ancestors/topological order computed  (order=['X1', 'X2', 'XD']; parents={'X1': [], 'X2': ['X1'], 'XD': ['X1', 'X2']}; ancestors={'X1': [], 'X2': ['X1'], 'XD': ['X1', 'X2']})
+  PASS  T7: acyclic, parents/ancestors/topological order computed  (order=['X2', 'X1', 'XD']; parents={'X1': ['X2'], 'X2': [], 'XD': ['X1', 'X2']}; ancestors={'X1': ['X2'], 'X2': [], 'XD': ['X1', 'X2']})
+
+[POLICIES]
+  PASS  Strategy tie order is a permutation of the strategy ids  (most preferred first: Invest, no intervention > Invest, intervene on X1 > Invest, intervene on X2 > Invest, intervene on X1 and X2 > Do not invest)
+  PASS  All interventional success probabilities in [0,1] (exact)
+  PASS  Null-policy success probability equals 1/2 for all models (exact)
+  PASS  Every policy respects the policy budget omega_p  (costs=p0:0, p1:0.4, p2:0.9, p12:1.3)
+
+[OBSERVATIONAL TECHNOLOGY]
+  PASS  Fundamental observational likelihood L_O has dimensions (8,6)  (shape (8, 6))
+  PASS  Expanded L_O_MODELS has dimensions (8,38)  (shape (8, 38))
+  PASS  Every entry of L_O strictly positive (garbling of the fully revealing experiment)
+  PASS  Every column of L_O sums to 1 (exact)
+  PASS  Every column of L_O_MODELS sums to 1 (exact)
+  PASS  Analytical joint distributions reproduce the fixed L_O exactly  (verified entry by entry in exact arithmetic at construction (an error is raised otherwise))
+  PASS  Models sharing h have identical observational likelihoods (every scale)
+  PASS  True observational distribution is h67  (q_true = L_O[:, h67]; used only for objective learning diagnostics)
+  PASS  n_o=0: 1 ordered sequences, columns sum to 1  (shape (1, 38), max deviation 0.0e+00)
+  PASS  n_o=1: 8 ordered sequences, columns sum to 1  (shape (8, 38), max deviation 1.1e-16)
+  PASS  n_o=2: 64 ordered sequences, columns sum to 1  (shape (64, 38), max deviation 7.8e-16)
+  PASS  n_o=3: 512 ordered sequences, columns sum to 1  (shape (512, 38), max deviation 3.0e-15)
+  PASS  n_o=4: 4096 ordered sequences, columns sum to 1  (shape (4096, 38), max deviation 4.3e-14)
+  PASS  n_o=5: 32768 ordered sequences, columns sum to 1  (shape (32768, 38), max deviation 8.8e-14)
+  PASS  Ordered sequences retained: (z1,z2) and (z2,z1) are distinct rows with equal likelihood
+
+[EXPERIMENTS]
+  PASS  Budget 0.10: direct enumeration equals cached subset  (21 allocations)
+  PASS  Exactly 21 allocations for budget 0.10  (found 21)
+  PASS  Zero allocation feasible under budget 0.10
+  PASS  Total ordered joint signal rows for budget 0.10 = 177  (found 177)
+  PASS  Budget 0.20: direct enumeration equals cached subset  (127 allocations)
+  PASS  Exactly 127 allocations for budget 0.20  (found 127)
+  PASS  Zero allocation feasible under budget 0.20
+  PASS  Total ordered joint signal rows for budget 0.20 = 45449  (found 45449)
+  PASS  N010 is a subset of N020
+  PASS  Rows per allocation = 8**n_o x 2**(active interventional experiments)
+  PASS  Every column of every joint likelihood matrix sums to 1  (max deviation 8.82e-14)
+  PASS  All joint likelihoods strictly positive
+  PASS  Every interventional likelihood column sums to 1  (16 relationship-scale matrices)
+  PASS  alpha(1) = 0.1, beta(1) = 0.2  (alpha=0.1, beta=0.2)
+  PASS  alpha(2) = 0.05, beta(2) = 0.1  (alpha=0.05, beta=0.1)
+  PASS  Float joint likelihood matrix agrees with exact rational likelihoods  (746 rows checked, max relative deviation 6.7e-16)
+
+[PRIORS AND POSTERIORS]
+  PASS  Exactly (G+1)(G+2)/2 = 1326 prior vectors (G=50)  (1326 priors)
+  PASS  Every prior sums to 1 (exact)
+  PASS  Every model has strictly positive prior probability (exact)
+  PASS  Exactly the three initial models satisfy mu > d at every prior (exact)
+  PASS  Uniform benchmark is not a lattice point (G = 50)
+  PASS  DM's prior is independent of the true data-generating process  (identical prior grid when TRUE_PARAMETERIZATION is changed to h0)
+  PASS  Subjective optimisation invariant to TRUE_PARAMETERIZATION  (net values identical (bit for bit) when the true distribution is changed to h0, 4 priors)
+  PASS  Every predictive distribution sums to 1
+  PASS  Every posterior sums to 1
+  PASS  Every restricted posterior sums to 1
+  PASS  Every posterior consideration set is nonempty  (enforced by a hard error inside the solver)
+  PASS  Zero experimentation leaves beliefs unchanged
+
+[OPTIMIZATION]
+  PASS  grid, budget 0.10: every optimal allocation respects its budget
+  PASS  grid, budget 0.10: optimal value >= baseline value - tol
+  PASS  grid, budget 0.10: reported allocation is co-optimal
+  PASS  grid, budget 0.20: every optimal allocation respects its budget
+  PASS  grid, budget 0.20: optimal value >= baseline value - tol
+  PASS  grid, budget 0.20: reported allocation is co-optimal
+  PASS  grid: V*(budget 0.20) >= V*(budget 0.10) - tol
+  PASS  uniform, budget 0.10: every optimal allocation respects its budget
+  PASS  uniform, budget 0.10: optimal value >= baseline value - tol
+  PASS  uniform, budget 0.10: reported allocation is co-optimal
+  PASS  uniform, budget 0.20: every optimal allocation respects its budget
+  PASS  uniform, budget 0.20: optimal value >= baseline value - tol
+  PASS  uniform, budget 0.20: reported allocation is co-optimal
+  PASS  uniform: V*(budget 0.20) >= V*(budget 0.10) - tol
+  PASS  Value of zero allocation equals exact restricted-prior value
+  PASS  No monotonicity imposed on scales, expenditure or the optimised objective in informativeness  (every feasible allocation is evaluated without restrictions)
+
+[SOLVER CROSS-CHECK]
+  PASS  Vectorised solver = direct exact rational implementation, prior 36 (0, 36, 14), 125 allocations / 8585 ordered signals  (net 2.5e-16, exp_size 1.1e-14, p_recon 4.4e-16, p_change 2.2e-16, p_invest 4.4e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior 44 (0, 44, 6), 21 allocations / 177 ordered signals  (net 2.2e-16, exp_size 1.1e-14, p_recon 4.4e-16, p_change 2.2e-16, p_invest 3.3e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior 139 (2, 38, 10), 21 allocations / 177 ordered signals  (net 1.7e-16, exp_size 8.9e-15, p_recon 4.4e-16, p_change 4.4e-16, p_invest 4.4e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior 478 (10, 13, 27), 21 allocations / 177 ordered signals  (net 1.1e-16, exp_size 1.4e-14, p_recon 4.4e-16, p_change 4.4e-16, p_invest 4.4e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior 0 (0, 0, 50), 21 allocations / 177 ordered signals  (net 2.2e-16, exp_size 8.9e-15, p_recon 6.7e-16, p_change 6.7e-16, p_invest 4.4e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior 50 (0, 50, 0), 21 allocations / 177 ordered signals  (net 2.2e-16, exp_size 8.9e-15, p_recon 6.7e-16, p_change 3.3e-16, p_invest 4.4e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior 1325 (50, 0, 0), 21 allocations / 177 ordered signals  (net 0.0e+00, exp_size 8.9e-15, p_recon 4.4e-16, p_change 0.0e+00, p_invest 0.0e+00)
+  PASS  Vectorised solver = direct float implementation, prior 489 (10, 24, 16), 127 allocations / 45449 ordered signals  (net 5.4e-15, exp_size 3.1e-13, p_recon 4.0e-14, p_change 1.4e-14, p_invest 1.8e-14)
+  PASS  Vectorised solver = direct float implementation, prior 1050 (28, 0, 22), 127 allocations / 45449 ordered signals  (net 5.6e-17, exp_size 2.3e-13, p_recon 1.8e-14, p_change 1.7e-16, p_invest 1.7e-16)
+  PASS  Vectorised solver = direct exact rational implementation, prior uniform None, 21 allocations / 177 ordered signals  (net 6.2e-17, exp_size 1.1e-14, p_recon 4.4e-16, p_change 3.3e-16, p_invest 3.3e-16)
+
+[LIKELIHOOD EXPORTS]
+  PASS  Every likelihood matrix exported (base, models, metadata, scales, interventional, joint, index)  (153 files)
+  PASS  likelihood_index rows = allocations, signal counts match
+  PASS  Exported n_o=5 matrix round-trips exactly  (32768 ordered sequences)
+
+[RECONSIDERATION]
+  PASS  Exact analytical prior conditions reproduce the solver's consideration sets at every grid prior and ordered signal of the optimal allocation  (128668 (prior, signal, model) comparisons, 0 mismatches)
+
+[OUTPUT]
+  PASS  contingent_strategies.csv: one row per prior and budget, probabilities add to 1  (2654 rows)
+
+[RECONSIDERATION]
+  PASS  Union bounds: max_T P(T) <= P(any new theory) <= sum_T P(T)
+  PASS  P(any new theory) <= P(any excluded model enters)
+
+[OUTPUT]
+  PASS  optimal_allocations.csv has exactly 2652 rows  (2652 rows)
+  PASS  allocation_values.csv has exactly 168402 rows  (168402 rows)
+  PASS  uniform_benchmark.csv has exactly 2 rows  (2 rows)
+  PASS  prior_grid.csv has exactly 1326 rows
+  PASS  model_consideration.csv has exactly 100776 rows
+  PASS  model_policy_probabilities.csv has exactly 38 rows
+  PASS  No duplicate prior-budget combinations
+  PASS  No duplicate prior-allocation combinations
+  PASS  optimal_allocations: all probabilities in [0,1]  (9 columns)
+  PASS  optimal_allocations: strategy probabilities sum to 1  (max deviation 4.4e-16)
+  PASS  optimal_allocations: expected consideration-set size in [1, 38]
+  PASS  optimal_allocations: expenditure within budget, utilisation in [0,1]
+  PASS  optimal_allocations: interventional share in [0,1], NaN iff no expenditure
+  PASS  optimal_allocations: net value of experimentation >= -tol
+  PASS  uniform_benchmark: all probabilities in [0,1]  (9 columns)
+  PASS  uniform_benchmark: strategy probabilities sum to 1  (max deviation 0.0e+00)
+  PASS  uniform_benchmark: expected consideration-set size in [1, 38]
+  PASS  uniform_benchmark: expenditure within budget, utilisation in [0,1]
+  PASS  uniform_benchmark: interventional share in [0,1], NaN iff no expenditure
+  PASS  uniform_benchmark: net value of experimentation >= -tol
+  PASS  model_consideration: probabilities in [0,1]
+  PASS  observational_learning.csv has (P+1) x 6 = 7962 rows  (7962 rows)
+  PASS  observational_learning: probabilities in [0,1]  (10 columns)
+  PASS  observational_learning: expected posteriors over h sum to 1  (max deviation 1.9e-14)
+  PASS  observational_learning: n_o = 0 leaves the posterior equal to the prior  (max deviation 1.1e-16)
+  PASS  observational_learning: entropy in [0, log 6]
+
+[FIGURES]
+  PASS  optimal_allocation.png regenerated and non-empty  (276 KiB)
+  PASS  optimal_allocation.pdf regenerated and non-empty  (92 KiB)
+  PASS  optimal_experimental_scales.png regenerated and non-empty  (352 KiB)
+  PASS  optimal_experimental_scales.pdf regenerated and non-empty  (275 KiB)
+  PASS  experimentation_expenditure.png regenerated and non-empty  (360 KiB)
+  PASS  experimentation_expenditure.pdf regenerated and non-empty  (183 KiB)
+  PASS  experimentation_value.png regenerated and non-empty  (256 KiB)
+  PASS  experimentation_value.pdf regenerated and non-empty  (104 KiB)
+  PASS  model_reconsideration.png regenerated and non-empty  (409 KiB)
+  PASS  model_reconsideration.pdf regenerated and non-empty  (189 KiB)
+  PASS  strategic_response.png regenerated and non-empty  (427 KiB)
+  PASS  strategic_response.pdf regenerated and non-empty  (202 KiB)
+  PASS  baseline_strategy.png regenerated and non-empty  (282 KiB)
+  PASS  baseline_strategy.pdf regenerated and non-empty  (69 KiB)
+  PASS  budget_comparative_statics.png regenerated and non-empty  (432 KiB)
+  PASS  budget_comparative_statics.pdf regenerated and non-empty  (142 KiB)
+  PASS  contingent_strategy.png regenerated and non-empty  (374 KiB)
+  PASS  contingent_strategy.pdf regenerated and non-empty  (118 KiB)
+  PASS  observational_likelihood_heatmap.png regenerated and non-empty  (305 KiB)
+  PASS  observational_likelihood_heatmap.pdf regenerated and non-empty  (45 KiB)
+  PASS  observational_learning.png regenerated and non-empty  (183 KiB)
+  PASS  observational_learning.pdf regenerated and non-empty  (45 KiB)
+  PASS  observational_posterior_entropy.png regenerated and non-empty  (193 KiB)
+  PASS  observational_posterior_entropy.pdf regenerated and non-empty  (44 KiB)
+  PASS  true_parameterization_identification.png regenerated and non-empty  (305 KiB)
+  PASS  true_parameterization_identification.pdf regenerated and non-empty  (48 KiB)
+  PASS  theory_reconsideration.png regenerated and non-empty  (347 KiB)
+  PASS  theory_reconsideration.pdf regenerated and non-empty  (279 KiB)
+
+[OUTPUT]
+  PASS  All result files regenerated  (optimal_allocations.csv, allocation_values.csv, prior_grid.csv, model_policy_probabilities.csv, model_consideration.csv, uniform_benchmark.csv, allocation_summary.csv, observational_learning.csv, theory_reconsideration.xlsx, theory_reconsideration_signal_audit.csv)
+
+========================================================================
+NUMERICAL ACCURACY (maximum absolute deviations)
+========================================================================
+  DAG factorisation error, float path                                5.551e-17
+  direct exact reference vs solver: exp_size                         1.421e-14
+  direct exact reference vs solver: net                              2.498e-16
+  direct exact reference vs solver: p_change                         6.661e-16
+  direct exact reference vs solver: p_invest                         4.441e-16
+  direct exact reference vs solver: p_recon                          6.661e-16
+  direct float reference vs solver: exp_size                         3.055e-13
+  direct float reference vs solver: net                              5.412e-15
+  direct float reference vs solver: p_change                         1.410e-14
+  direct float reference vs solver: p_invest                         1.776e-14
+  direct float reference vs solver: p_recon                          4.019e-14
+  float path vs exact primitives: PI                                 1.110e-16
+  float path vs exact primitives: U                                  8.882e-16
+  float path vs exact primitives: q                                  2.776e-17
+  float vs exact joint likelihood rows (relative, every 61st row)    6.661e-16
+  joint likelihood column sums |sum_y L - 1|                         8.815e-14
+  learning: |sum_h expected posterior_h - 1|                         1.921e-14
+  observational likelihood column sums, n_o=0                        0.000e+00
+  observational likelihood column sums, n_o=1                        1.110e-16
+  observational likelihood column sums, n_o=2                        7.772e-16
+  observational likelihood column sums, n_o=3                        2.998e-15
+  observational likelihood column sums, n_o=4                        4.285e-14
+  observational likelihood column sums, n_o=5                        8.815e-14
+  posterior sums |sum_theta posterior - 1|                           1.110e-15
+  predictive probabilities |sum_y m(y) - 1| per allocation           6.661e-16
+  restricted posterior sums |sum - 1|                                9.992e-16
+  true sequence probabilities |sum - 1|                              2.220e-16
+  value of zero allocation vs exact baseline value                   3.331e-16
+  zero allocation: consideration set != TC_initial (count)           0.000e+00
+  zero allocation: strategy != exact baseline strategy (count)       0.000e+00
+  zero allocation: |posterior - prior|                               1.665e-16
+  zero allocation: |strategy values - exact restricted-prior values| 4.441e-16
+
+========================================================================
+NUMERICAL BOUNDARY CASES (all resolved in exact rational arithmetic)
+========================================================================
+  Ordered signals with a posterior within the band of d: 17 (floating point would have misclassified 3)
+    {'kind': 'posterior_near_d', 'prior_id': 139, 'allocation_id': 88, 'allocation': (1, 0, 2, 1, 0), 'row': 783, 'observations': (1,), 'y_I': (-1, 1, 0, -1), 'models': ['(T6,h67)'], 'exact_posterior_minus_d': [0.0], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 139, 'allocation_id': 88, 'allocation': (1, 0, 2, 1, 0), 'row': 803, 'observations': (6,), 'y_I': (-1, 1, 0, -1), 'models': ['(T6,h67)'], 'exact_posterior_minus_d': [0.0], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 478, 'allocation_id': 92, 'allocation': (1, 1, 0, 0, 2), 'row': 887, 'observations': (3,), 'y_I': (1, -1, -1, 0), 'models': ['(T3,h2D)', '(T6,h2D)'], 'exact_posterior_minus_d': [0.0, 0.0], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 478, 'allocation_id': 92, 'allocation': (1, 1, 0, 0, 2), 'row': 891, 'observations': (4,), 'y_I': (1, -1, -1, 0), 'models': ['(T3,h2D)', '(T6,h2D)'], 'exact_posterior_minus_d': [0.0, 0.0], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 973, 'allocation_id': 83, 'allocation': (1, 0, 1, 1, 0), 'row': 616, 'observations': (3,), 'y_I': (-1, 1, 1, -1), 'models': ['(T6,h67)'], 'exact_posterior_minus_d': [0.0], 'float_decision_changed': True}
+    {'kind': 'posterior_near_d', 'prior_id': 973, 'allocation_id': 83, 'allocation': (1, 0, 1, 1, 0), 'row': 620, 'observations': (4,), 'y_I': (-1, 1, 1, -1), 'models': ['(T6,h67)'], 'exact_posterior_minus_d': [0.0], 'float_decision_changed': True}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2321, 'observations': (0, 2), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2333, 'observations': (0, 5), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2377, 'observations': (2, 0), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2405, 'observations': (2, 7), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2473, 'observations': (5, 0), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2501, 'observations': (5, 7), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2545, 'observations': (7, 2), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1010, 'allocation_id': 112, 'allocation': (2, 0, 1, 0, 1), 'row': 2557, 'observations': (7, 5), 'y_I': (-1, 0, -1, 0), 'models': ['(T0,h3)', '(T1,h3)'], 'exact_posterior_minus_d': [6.71873710317417e-10, 6.71873710317417e-10], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1113, 'allocation_id': 100, 'allocation': (1, 2, 0, 0, 0), 'row': 1229, 'observations': (2,), 'y_I': (0, -1, -1, -1), 'models': ['(T0,h4)', '(T1,h4)', '(T2,h4)', '(T4,h4)', '(T7,h4)'], 'exact_posterior_minus_d': [0.0, 0.0, 0.0, 0.0, 0.0], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 1113, 'allocation_id': 100, 'allocation': (1, 2, 0, 0, 0), 'row': 1235, 'observations': (5,), 'y_I': (0, -1, -1, -1), 'models': ['(T0,h4)', '(T1,h4)', '(T2,h4)', '(T4,h4)', '(T7,h4)'], 'exact_posterior_minus_d': [0.0, 0.0, 0.0, 0.0, 0.0], 'float_decision_changed': False}
+    {'kind': 'posterior_near_d', 'prior_id': 'uniform', 'allocation_id': 23, 'allocation': (0, 0, 1, 2, 1), 'row': 83, 'observations': (), 'y_I': (-1, 1, 0, 0), 'models': ['(T2,h0)', '(T2,h3)', '(T2,h4)', '(T2,h5)', '(T2,h2D)', '(T2,h67)'], 'exact_posterior_minus_d': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'float_decision_changed': True}
+  Final-strategy near-ties: 18, of which exact ties 18 (resolved by the strategy tie order); floating-point argmax differed in 8
+    {'kind': 'strategy_near_tie', 'prior_id': 36, 'allocation_id': 46, 'allocation': (0, 1, 1, 0, 1), 'row': 184, 'observations': (), 'y_I': (0, 0, -1, 1), 'float_gap': 4.3066818600032947e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 36, 'allocation_id': 47, 'allocation': (0, 1, 1, 0, 2), 'row': 192, 'observations': (), 'y_I': (0, 0, -1, 1), 'float_gap': 2.1282426461632798e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 36, 'allocation_id': 52, 'allocation': (0, 1, 2, 0, 1), 'row': 236, 'observations': (), 'y_I': (0, 0, -1, 1), 'float_gap': 1.5014538472597034e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 44, 'allocation_id': 10, 'allocation': (0, 0, 0, 2, 1), 'row': 26, 'observations': (), 'y_I': (-1, -1, 0, 1), 'float_gap': 1.5507592638003478e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 44, 'allocation_id': 11, 'allocation': (0, 0, 0, 2, 2), 'row': 30, 'observations': (), 'y_I': (-1, -1, 0, 1), 'float_gap': 3.484687570385657e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 44, 'allocation_id': 23, 'allocation': (0, 0, 1, 2, 1), 'row': 80, 'observations': (), 'y_I': (-1, 0, 0, 1), 'float_gap': 3.386999005569982e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 0, 'allocation': (0, 0, 0, 0, 0), 'row': 0, 'observations': (), 'y_I': (-1, -1, -1, -1), 'float_gap': 6.704020055142084e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 5, 'allocation': (0, 0, 0, 1, 0), 'row': 10, 'observations': (), 'y_I': (-1, -1, 1, -1), 'float_gap': 1.1287267417022284e-19, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 9, 'allocation': (0, 0, 0, 2, 0), 'row': 24, 'observations': (), 'y_I': (-1, -1, 1, -1), 'float_gap': 2.048964564545556e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 12, 'allocation': (0, 0, 0, 3, 0), 'row': 34, 'observations': (), 'y_I': (-1, -1, 1, -1), 'float_gap': 4.4462419451222115e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 14, 'allocation': (0, 0, 0, 4, 0), 'row': 40, 'observations': (), 'y_I': (-1, -1, 1, -1), 'float_gap': 2.5201240271565404e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 15, 'allocation': (0, 0, 1, 0, 0), 'row': 41, 'observations': (), 'y_I': (-1, 0, -1, -1), 'float_gap': 2.048964564545556e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 25, 'allocation': (0, 0, 2, 0, 0), 'row': 91, 'observations': (), 'y_I': (-1, 0, -1, -1), 'float_gap': 4.4462419451222115e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 31, 'allocation': (0, 0, 3, 0, 0), 'row': 117, 'observations': (), 'y_I': (-1, 0, -1, -1), 'float_gap': 2.5201240271565404e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 645, 'allocation_id': 34, 'allocation': (0, 0, 4, 0, 0), 'row': 127, 'observations': (), 'y_I': (-1, 0, -1, -1), 'float_gap': 4.638552395756816e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 669, 'allocation_id': 7, 'allocation': (0, 0, 0, 1, 2), 'row': 18, 'observations': (), 'y_I': (-1, -1, 1, 1), 'float_gap': 5.660338453094691e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+    {'kind': 'strategy_near_tie', 'prior_id': 669, 'allocation_id': 8, 'allocation': (0, 0, 0, 1, 3), 'row': 22, 'observations': (), 'y_I': (-1, -1, 1, 1), 'float_gap': 2.4835816154064757e-18, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 3}
+    {'kind': 'strategy_near_tie', 'prior_id': 669, 'allocation_id': 11, 'allocation': (0, 0, 0, 2, 2), 'row': 32, 'observations': (), 'y_I': (-1, -1, 1, 1), 'float_gap': 2.422047394038412e-17, 'exact_tie': True, 'tied_strategies': [0, 3], 'chosen': 3, 'float_choice': 0}
+  Observational-learning diagnostics resolved exactly: 2
+    {'prior_id': 745, 'n_o': 1, 'sequence': (0,), 'posterior_true_h': 0.2612669311807361, 'float_decision_changed': True}
+    {'prior_id': 745, 'n_o': 1, 'sequence': (7,), 'posterior_true_h': 0.2612669311807361, 'float_decision_changed': True}
+
+========================================================================
+WARNINGS
+========================================================================
+  none
+
+152/152 validation checks passed, 0 failed, 0 warnings
