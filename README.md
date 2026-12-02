@@ -1,6 +1,13 @@
 # Experimentation under Subjective Causal Model Uncertainty
 
-**Exact numerical comparative statics of optimal experimentation when a decision-maker is uncertain about the causal model and only considers models whose posterior exceeds a threshold.**
+**Optimal experimental allocations and optimal strategies as functions of the prior over the initially considered causal models, under different experimentation budgets.**
+
+Exact numerical comparative statics for a decision-maker who is uncertain about the causal model and only considers models whose posterior exceeds a threshold.
+
+| What varies | What is computed |
+|---|---|
+| **Prior** over the three initially considered models θ₁ = (T1, h5), θ₂ = (T3, h3), θ₃ = (T6, h67): 1,326 points covering the prior simplex, plus the uniform prior (the other 35 models keep a small fixed prior) | **Optimal allocation** of experiments (observational draws and interventional tests) |
+| **Experimentation budget**: 0.10 and 0.20 (million euros) | **Optimal strategy** (invest or not, and which intervention) before experimenting and after each experimental result |
 
 A firm decides whether to invest (and whether to intervene on *employee training* X1 and/or *process quality* X2) when the success of the investment depends on which of 38 causal models (8 DAGs × admissible observational distributions) is true. Before deciding, it can buy experiments: observational draws of (X1, X2, XD) and interventional tests of four causal relationships. Beliefs are updated over **all 38 models**; only models with posterior > *d* = 1/50 are then *considered* when choosing a strategy.
 
